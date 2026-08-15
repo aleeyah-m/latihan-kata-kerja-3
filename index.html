@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Kata Kerja — Latihan 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#1E3A4C; --indigo-deep:#132833; --gold:#C89B3C; --gold-soft:#E4C878;
+    --cream:#F5F0E1; --cream-card:#FBF8EF; --coral:#D65F4C; --coral-soft:#F3D9D3;
+    --green:#4F7756; --green-soft:#DCE7D8; --amber-soft:#F2E4C4; --ink:#24313A;
+    --ink-soft:#5B6B72; --line:#D9D0B8;
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--cream); color:var(--ink); font-family:'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing:antialiased; }
+  .wrap{max-width:760px;margin:0 auto;padding:40px 20px 100px;}
+
+  header{ position:relative; background:var(--indigo); color:var(--cream); border-radius:20px; padding:36px 32px; margin-bottom:36px; overflow:hidden; }
+  header::before{
+    content:""; position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(115deg, rgba(200,155,60,0.08) 0 2px, transparent 2px 22px),
+      repeating-linear-gradient(25deg, rgba(200,155,60,0.06) 0 2px, transparent 2px 22px);
+    pointer-events:none;
+  }
+  .eyebrow{ font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-soft); position:relative; }
+  h1{ font-family:'Fraunces', serif; font-weight:600; font-size:clamp(26px,5vw,36px); margin:8px 0 6px; position:relative; line-height:1.15; }
+  .subline{position:relative; color:#C9D6DC; font-size:14px; margin:0 0 4px;}
+  .subline .tag-peman{ font-family:'IBM Plex Mono', monospace; color:var(--gold-soft); background:rgba(228,200,120,0.14); padding:1px 7px; border-radius:6px; }
+
+  .instructions{ position:relative; margin-top:18px; background:rgba(255,255,255,0.06); border:1px solid rgba(228,200,120,0.3); border-radius:14px; padding:18px 20px 16px; }
+  .instructions-title{margin:0 0 10px; font-family:'Fraunces', serif; font-weight:600; font-size:16px; color:var(--gold-soft);}
+  .instructions ol{margin:0; padding-left:20px; color:#D6E0E5; font-size:13.5px; line-height:1.65;}
+  .instructions ol > li{margin-bottom:8px;}
+  .instructions ol > li:last-child{margin-bottom:0;}
+  .instructions b{color:var(--gold-soft); font-weight:600;}
+
+  .progress-row{position:relative; margin-top:24px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+  .progress-track{flex:1; min-width:120px; height:8px; border-radius:99px; background:rgba(255,255,255,0.14); overflow:hidden;}
+  .progress-fill{height:100%; width:0%; background:linear-gradient(90deg,var(--gold),var(--gold-soft)); border-radius:99px; transition:width .5s cubic-bezier(.4,1.4,.6,1);}
+  .progress-label{font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--gold-soft); white-space:nowrap;}
+  .clear-btn{
+    flex:0 0 auto; font-family:'Plus Jakarta Sans', sans-serif; font-weight:600; font-size:12.5px;
+    color:var(--cream); background:rgba(255,255,255,0.1); border:1px solid rgba(228,200,120,0.4);
+    border-radius:99px; padding:7px 14px; cursor:pointer; white-space:nowrap; transition:background .2s, border-color .2s;
+  }
+  .clear-btn:hover{background:rgba(214,95,76,0.25); border-color:var(--coral);}
+  @media (max-width:480px){ .progress-row{flex-wrap:wrap;} .clear-btn{width:100%; order:3;} }
+
+  .legend{background:var(--cream-card); border:1px solid var(--line); border-radius:16px; padding:20px 22px; margin-bottom:32px;}
+  .legend summary{
+    cursor:pointer; font-family:'Fraunces', serif; font-weight:600; font-size:16px; color:var(--indigo);
+    list-style:none; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  }
+  .legend summary::-webkit-details-marker{display:none;}
+  .legend summary::after{ content:"↓ ดูเคล็ดลับ"; font-family:'Plus Jakarta Sans',sans-serif; font-weight:500; font-size:12.5px; color:var(--ink-soft); white-space:nowrap; }
+  .legend[open] summary::after{content:"↑ ซ่อน";}
+  .legend-grid{margin-top:14px; display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .legend-col{ background:rgba(30,58,76,0.03); border-radius:12px; padding:14px 16px; font-size:13.5px; line-height:1.6; }
+  .legend-col b{color:var(--indigo); font-family:'IBM Plex Mono', monospace;}
+  @media (max-width:520px){ .legend-grid{grid-template-columns:1fr;} }
+
+  .thread{position:relative;}
+  .thread::before{
+    content:""; position:absolute; left:23px; top:8px; bottom:8px; width:2px;
+    background:repeating-linear-gradient(var(--line), var(--line) 6px, transparent 6px, transparent 11px); z-index:0;
+  }
+  .card{position:relative; z-index:1; display:flex; gap:16px; margin-bottom:16px;}
+  .node{
+    flex:0 0 48px; height:48px; border-radius:50%; background:var(--cream-card); border:2px solid var(--line);
+    display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono', monospace;
+    font-weight:600; color:var(--ink-soft); transition:all .3s ease; margin-top:6px;
+  }
+  .card.correct .node{background:var(--gold); border-color:var(--gold); color:var(--indigo-deep);}
+  .card-body{ flex:1; background:var(--cream-card); border:1px solid var(--line); border-radius:16px; padding:18px 22px; transition:border-color .3s ease; }
+  .card.correct .card-body{border-color:var(--gold);}
+
+  .q-row{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; flex-wrap:wrap;}
+  .q-word{font-family:'Fraunces', serif; font-weight:600; font-size:24px; color:var(--indigo);}
+
+  .choice-row{display:flex; gap:10px;}
+  button.choice{
+    flex:1; padding:12px 14px; border-radius:12px; border:1.5px solid var(--line);
+    background:#fff; font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:14px;
+    color:var(--indigo); cursor:pointer; transition:all .15s ease;
+  }
+  button.choice:hover{border-color:var(--indigo); background:rgba(30,58,76,0.04);}
+  button.choice.selected{border-color:var(--indigo); background:rgba(30,58,76,0.1); box-shadow:inset 0 0 0 1px var(--indigo);}
+  button.choice.picked-correct{background:var(--green-soft); border-color:var(--green); color:#2E4A33;}
+  button.choice.picked-wrong{background:var(--coral-soft); border-color:var(--coral); color:#7A2D22;}
+  button.choice:disabled{cursor:default; opacity:0.55;}
+
+  .hint-btn{
+    background:none; border:none; color:var(--ink-soft); font-size:12.5px; text-decoration:underline;
+    cursor:pointer; padding:8px 0 0; font-family:'Plus Jakarta Sans',sans-serif; display:block;
+  }
+
+  .feedback{margin-top:12px; border-radius:12px; padding:14px 16px; font-size:14px; line-height:1.55; display:none;}
+  .feedback.show{display:block; animation:pop .25s ease;}
+  @keyframes pop{from{opacity:0; transform:translateY(-4px);} to{opacity:1; transform:translateY(0);}}
+  .feedback.green{background:var(--green-soft); color:#2E4A33;}
+  .feedback.yellow{background:var(--amber-soft); color:#5C4818;}
+  .feedback.red{background:var(--coral-soft); color:#7A2D22;}
+  .feedback .tag{font-weight:700; margin-bottom:4px; display:block;}
+
+  .submit-all-row{display:flex; justify-content:center; margin:8px 0 8px;}
+  button.submit-all{
+    padding:14px 32px; border-radius:99px; border:none; background:var(--indigo); color:var(--cream);
+    font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:15px; cursor:pointer;
+    transition:background .2s, transform .15s; box-shadow:0 4px 14px rgba(30,58,76,0.25);
+  }
+  button.submit-all:hover{background:var(--indigo-deep); transform:translateY(-1px);}
+
+  .summary{margin-top:20px; background:var(--indigo); color:var(--cream); border-radius:20px; padding:32px; text-align:center; display:none;}
+  .summary.show{display:block; animation:pop .4s ease;}
+  .summary h2{font-family:'Fraunces', serif; font-size:26px; margin:0 0 8px; color:var(--gold-soft);}
+  .summary p{margin:0; color:#C9D6DC; font-size:14.5px;}
+  .summary .score{font-family:'IBM Plex Mono', monospace; font-size:38px; color:var(--gold); margin:10px 0;}
+  .reset-btn{ margin-top:18px; background:var(--gold); color:var(--indigo-deep); border:none; padding:10px 22px; border-radius:99px; font-weight:700; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; }
+
+  @media (max-width:480px){
+    .card{gap:10px;}
+    .node{flex:0 0 36px;height:36px;font-size:12px;margin-top:4px;}
+    .thread::before{left:17px;}
+    .card-body{padding:14px 16px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Latihan 3 · Kata Kerja · ม.10</div>
+    <h1>Kata Kerja Dasar หรือ Terbitan?</h1>
+    <p class="subline">กดเลือกว่าคำกริยาที่เห็นเป็น <b>KD</b> (Kata Kerja Dasar = กริยาพื้นฐาน) หรือ<span class="tag-peman">KT</span> (Kata Kerja Terbitan = กริยาที่เติมหน่วยคำเติม)</p>
+
+    <div class="instructions">
+      <p class="instructions-title">📋 คำชี้แจง</p>
+      <ol>
+        <li>อ่านคำ (Perkataan) ที่กำหนดให้ทีละข้อ แล้ว<b>กดเลือก</b>ว่าเป็น <b>KD</b> (Kata Kerja Dasar = กริยาพื้นฐาน ยังไม่เติมหน่วยคำใดๆ) หรือ <b>KT</b> (Kata Kerja Terbitan = กริยาที่เติมหน่วยคำเติม เช่น me-, ber-) ทำให้ครบทั้ง 15 ข้อ</li>
+        <li>ไม่แน่ใจกดปุ่ม <b>"💡 ต้องการคำใบ้?"</b> ใต้แต่ละข้อ หรือเปิดแผง <b>"เคล็ดลับ"</b> ด้านล่างก่อนเริ่มทำ</li>
+        <li>เลือกครบแล้วกด <b>"ส่งคำตอบ"</b> ที่ด้านล่างสุดเพียงครั้งเดียว เพื่อตรวจทุกข้อพร้อมกัน</li>
+        <li>ข้อที่ถูก 🟢 จะถูกล็อกไว้ — ข้อที่ผิดหรือยังไม่ได้เลือก 🔴 จะขึ้นคำอธิบาย ให้เลือกใหม่แล้วกด <b>"ทำอีกครั้ง"</b> เพื่อตรวจซ้ำเฉพาะข้อที่ยังไม่ถูก</li>
+        <li>ปุ่ม <b>"↺ ล้างคำตอบ"</b> ใช้เริ่มทำใหม่ทั้งหมดได้ตลอดเวลา</li>
+      </ol>
+    </div>
+
+    <div class="progress-row">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel">0 / 15 ถูกต้อง</div>
+      <button class="clear-btn" onclick="confirmReset()" title="ล้างคำตอบทั้งหมดและเริ่มทำใหม่">↺ ล้างคำตอบ</button>
+    </div>
+  </header>
+
+  <details class="legend">
+    <summary>เคล็ดลับการสังเกต KD กับ KT</summary>
+    <div class="legend-grid">
+      <div class="legend-col"><b>KD — Kata Kerja Dasar</b><br>คำกริยาพื้นฐานดั้งเดิม ยังไม่มีการเติมหน่วยคำใดๆ เข้าไป มักเป็นคำสั้นๆ ที่ใช้พูดในชีวิตประจำวัน เช่น makan, tidur, minum, duduk, mandi, lari, tulis</div>
+      <div class="legend-col"><b>KT — Kata Kerja Terbitan</b><br>คำกริยาที่เติมหน่วยคำเติมแล้ว มักขึ้นต้นด้วย <b>me-</b> (membaca, menulis, memasak) หรือ <b>ber-</b> (bermain, berjalan, belajar, bekerja) — สังเกตหน่วยคำนำหน้าให้ดี</div>
+    </div>
+  </details>
+
+  <div class="thread" id="thread"></div>
+
+  <div class="submit-all-row" id="submitAllRow">
+    <button class="submit-all" onclick="submitAll()">ส่งคำตอบ</button>
+  </div>
+
+  <div class="summary" id="summary">
+    <h2 id="summaryTitle">Tahniah! 🎉</h2>
+    <div class="score" id="summaryScore">15 / 15</div>
+    <p id="summaryText">คุณจำแนก Kata Kerja Dasar และ Kata Kerja Terbitan ได้ถูกต้องครบทุกข้อแล้ว</p>
+    <button class="reset-btn" id="tryAgainBtn" onclick="scrollToNextIssue()" style="display:none;">ทำอีกครั้ง</button>
+    <button class="reset-btn" id="resetAllBtn" onclick="resetAll()" style="display:none;">เริ่มใหม่อีกครั้ง</button>
+  </div>
+
+</div>
+
+<script>
+const DATA = [
+  { word:"makan", type:"KD", meaning:"กิน", explain:"makan เป็นคำกริยาพื้นฐาน ยังไม่มีหน่วยคำเติมใดๆ",
+    hintTH:"คำนี้เป็นคำสั้น ไม่มีคำนำหน้าอย่าง me- หรือ ber- ติดอยู่เลย" },
+  { word:"membaca", type:"KT", meaning:"อ่าน", explain:"membaca มีหน่วยคำเติม me- นำหน้า baca",
+    hintTH:"สังเกตว่าคำนี้ขึ้นต้นด้วย \"mem\" ซึ่งเป็นรูปหนึ่งของหน่วยคำเติม me-" },
+  { word:"tidur", type:"KD", meaning:"นอนหลับ", explain:"tidur เป็นคำกริยาพื้นฐาน ยังไม่มีหน่วยคำเติมใดๆ",
+    hintTH:"คำนี้เป็นคำสั้น ไม่มีคำนำหน้าอย่าง me- หรือ ber- ติดอยู่เลย" },
+  { word:"menulis", type:"KT", meaning:"เขียน", explain:"menulis มีหน่วยคำเติม me- นำหน้า tulis",
+    hintTH:"สังเกตว่าคำนี้ขึ้นต้นด้วย \"men\" ซึ่งเป็นรูปหนึ่งของหน่วยคำเติม me-" },
+  { word:"minum", type:"KD", meaning:"ดื่ม", explain:"minum เป็นคำกริยาพื้นฐาน ยังไม่มีหน่วยคำเติมใดๆ",
+    hintTH:"คำนี้เป็นคำสั้น ไม่มีคำนำหน้าอย่าง me- หรือ ber- ติดอยู่เลย" },
+  { word:"bermain", type:"KT", meaning:"เล่น", explain:"bermain มีหน่วยคำเติม ber- นำหน้า main",
+    hintTH:"สังเกตว่าคำนี้ขึ้นต้นด้วย \"ber\" ซึ่งเป็นหน่วยคำเติม" },
+  { word:"lari", type:"KD", meaning:"วิ่ง", explain:"lari เป็นคำกริยาพื้นฐาน (คำมูล) — เมื่อเติม ber- จะกลายเป็น berlari",
+    hintTH:"ลองดูว่าคำนี้มีคำนำหน้าติดอยู่หรือไม่ ถ้าไม่มีเลยก็เป็นคำมูล" },
+  { word:"berjalan", type:"KT", meaning:"เดิน", explain:"berjalan มีหน่วยคำเติม ber- นำหน้า jalan",
+    hintTH:"สังเกตว่าคำนี้ขึ้นต้นด้วย \"ber\" ซึ่งเป็นหน่วยคำเติม" },
+  { word:"duduk", type:"KD", meaning:"นั่ง", explain:"duduk เป็นคำกริยาพื้นฐาน ยังไม่มีหน่วยคำเติมใดๆ",
+    hintTH:"คำนี้เป็นคำสั้น ไม่มีคำนำหน้าอย่าง me- หรือ ber- ติดอยู่เลย" },
+  { word:"memasak", type:"KT", meaning:"ทำอาหาร / ปรุงอาหาร", explain:"memasak มีหน่วยคำเติม me- นำหน้า masak",
+    hintTH:"สังเกตว่าคำนี้ขึ้นต้นด้วย \"mem\" ซึ่งเป็นรูปหนึ่งของหน่วยคำเติม me-" },
+  { word:"mandi", type:"KD", meaning:"อาบน้ำ", explain:"mandi เป็นคำกริยาพื้นฐาน ยังไม่มีหน่วยคำเติมใดๆ",
+    hintTH:"คำนี้เป็นคำสั้น ไม่มีคำนำหน้าอย่าง me- หรือ ber- ติดอยู่เลย" },
+  { word:"belajar", type:"KT", meaning:"เรียน", explain:"belajar มาจาก ber- + ajar ที่กลมกลืนเสียงพิเศษ (r→l) เป็นคำยกเว้น แต่ยังถือเป็น Kata Kerja Terbitan เพราะมีหน่วยคำเติมประกอบอยู่",
+    hintTH:"คำนี้ดูไม่เหมือนขึ้นต้นด้วย ber- ตรงๆ (สะกดว่า \"bel\") แต่จริงๆ มาจาก ber- + ajar ที่เสียงเปลี่ยนไปเล็กน้อย" },
+  { word:"tulis", type:"KD", meaning:"เขียน", explain:"tulis เป็นคำกริยาพื้นฐาน (คำมูล) — เมื่อเติม me- จะกลายเป็น menulis",
+    hintTH:"ลองดูว่าคำนี้มีคำนำหน้าติดอยู่หรือไม่ ถ้าไม่มีเลยก็เป็นคำมูล" },
+  { word:"membaca", type:"KT", meaning:"อ่าน", explain:"ซ้ำกับข้อ 2 — membaca มีหน่วยคำเติม me- นำหน้า baca",
+    hintTH:"สังเกตว่าคำนี้ขึ้นต้นด้วย \"mem\" ซึ่งเป็นรูปหนึ่งของหน่วยคำเติม me-" },
+  { word:"bekerja", type:"KT", meaning:"ทำงาน", explain:"bekerja มาจาก ber- + kerja ที่ตัดเสียง r ออกหนึ่งตัว (ber- → be- หน้า kerja) เป็นคำยกเว้นเช่นเดียวกับ belajar",
+    hintTH:"คำนี้ดูสั้นกว่า \"berkerja\" ที่ควรจะเป็น เพราะมีการตัดเสียง r ออก แต่ยังถือว่ามีหน่วยคำเติม ber- ประกอบอยู่" },
+];
+
+let solvedCount = 0;
+let anyAnswered = false;
+const selections = {};
+
+function buildCards(){
+  const thread = document.getElementById('thread');
+  thread.innerHTML = '';
+  DATA.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.id = 'card-'+i;
+    card.innerHTML = `
+      <div class="node">${String(i+1).padStart(2,'0')}</div>
+      <div class="card-body">
+        <div class="q-row"><span class="q-word">${item.word}</span></div>
+        <div class="choice-row">
+          <button class="choice" id="btn-KD-${i}" onclick="select(${i}, 'KD')">KD — Kata Kerja Dasar</button>
+          <button class="choice" id="btn-KT-${i}" onclick="select(${i}, 'KT')">KT — Kata Kerja Terbitan</button>
+        </div>
+        <button class="hint-btn" onclick="toggleHint(${i})" id="hintBtn-${i}">💡 ต้องการคำใบ้?</button>
+        <div class="feedback" id="feedback-${i}"></div>
+      </div>
+    `;
+    thread.appendChild(card);
+  });
+  document.getElementById('progressLabel').textContent = `0 / ${DATA.length} ถูกต้อง`;
+  document.getElementById('submitAllRow').style.display = 'flex';
+}
+
+function toggleHint(i){
+  const fb = document.getElementById('feedback-'+i);
+  const item = DATA[i];
+  fb.className = 'feedback show yellow';
+  fb.innerHTML = `<span class="tag">💡 คำใบ้</span>${item.hintTH}`;
+}
+
+function select(i, picked){
+  const card = document.getElementById('card-'+i);
+  if (card.classList.contains('correct')) return;
+
+  selections[i] = picked;
+  anyAnswered = true;
+
+  const btnKD = document.getElementById('btn-KD-'+i);
+  const btnKT = document.getElementById('btn-KT-'+i);
+  [btnKD, btnKT].forEach(b => b.classList.remove('selected','picked-correct','picked-wrong'));
+  (picked === 'KD' ? btnKD : btnKT).classList.add('selected');
+}
+
+function submitAll(){
+  DATA.forEach((item, i) => {
+    const card = document.getElementById('card-'+i);
+    if (card.classList.contains('correct')) return;
+
+    const fb = document.getElementById('feedback-'+i);
+    const btnKD = document.getElementById('btn-KD-'+i);
+    const btnKT = document.getElementById('btn-KT-'+i);
+    const picked = selections[i];
+
+    [btnKD, btnKT].forEach(b => b.classList.remove('selected','picked-correct','picked-wrong'));
+
+    if (!picked) {
+      fb.className = 'feedback show red';
+      fb.innerHTML = `<span class="tag">🔴 ยังไม่ได้เลือกคำตอบ</span>ข้อนี้ยังไม่ได้เลือก — เลือก "KD" หรือ "KT" แล้วกด "ทำอีกครั้ง"`;
+      return;
+    }
+
+    const isCorrect = picked === item.type;
+    const pickedBtn = picked === 'KD' ? btnKD : btnKT;
+
+    if (isCorrect) {
+      pickedBtn.classList.add('picked-correct');
+      btnKD.disabled = true; btnKT.disabled = true;
+      card.classList.add('correct');
+      solvedCount++;
+      fb.className = 'feedback show green';
+      fb.innerHTML = `
+        <span class="tag">🟢 Tahniah! 🎉</span>
+        ${item.word} เป็น <b>${item.type}</b> ถูกต้อง — ${item.explain} (ความหมาย: ${item.meaning})
+      `;
+    } else {
+      pickedBtn.classList.add('picked-wrong');
+      fb.className = 'feedback show red';
+      const correctLabel = item.type === 'KD' ? 'KD — Kata Kerja Dasar' : 'KT — Kata Kerja Terbitan';
+      fb.innerHTML = `
+        <span class="tag">🔴 Belum tepat!</span>
+        ${item.word} จริงๆ แล้วเป็น <b>${correctLabel}</b> — ${item.explain} เลือกใหม่แล้วกด "ทำอีกครั้ง"
+      `;
+    }
+  });
+
+  updateProgress();
+  showSummary();
+}
+
+function updateProgress(){
+  const pct = Math.round((solvedCount / DATA.length) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${solvedCount} / ${DATA.length} ถูกต้อง`;
+}
+
+function showSummary(){
+  const summary = document.getElementById('summary');
+  const title = document.getElementById('summaryTitle');
+  const scoreEl = document.getElementById('summaryScore');
+  const text = document.getElementById('summaryText');
+  const tryAgainBtn = document.getElementById('tryAgainBtn');
+  const resetAllBtn = document.getElementById('resetAllBtn');
+
+  scoreEl.textContent = `${solvedCount} / ${DATA.length}`;
+  summary.classList.add('show');
+
+  if (solvedCount === DATA.length) {
+    title.textContent = 'Tahniah! 🎉';
+    text.textContent = 'คุณจำแนก Kata Kerja Dasar และ Kata Kerja Terbitan ได้ถูกต้องครบทุกข้อแล้ว';
+    tryAgainBtn.style.display = 'none';
+    resetAllBtn.style.display = 'inline-block';
+    document.getElementById('submitAllRow').style.display = 'none';
+    summary.scrollIntoView({behavior:'smooth', block:'center'});
+  } else {
+    const remaining = DATA.length - solvedCount;
+    title.textContent = 'ยังไม่ครบถ้วน';
+    text.textContent = `ยังมี ${remaining} ข้อที่ยังไม่ถูกหรือยังไม่ได้ตอบ ลองแก้ไขคำตอบที่ขึ้นสีแดงด้านบน แล้วกด "ทำอีกครั้ง"`;
+    tryAgainBtn.style.display = 'inline-block';
+    resetAllBtn.style.display = 'none';
+    summary.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}
+
+function scrollToNextIssue(){
+  document.getElementById('summary').classList.remove('show');
+  const firstIssue = DATA.findIndex((_, i) => !document.getElementById('card-'+i).classList.contains('correct'));
+  if (firstIssue >= 0) {
+    document.getElementById('card-'+firstIssue).scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}
+
+function confirmReset(){
+  const hasProgress = anyAnswered || solvedCount > 0;
+  if (!hasProgress) { resetAll(); return; }
+  if (window.confirm('ล้างคำตอบทั้งหมดและเริ่มทำใหม่ทั้ง 15 ข้อหรือไม่?')) {
+    resetAll();
+  }
+}
+
+function resetAll(){
+  solvedCount = 0;
+  anyAnswered = false;
+  for (const k in selections) delete selections[k];
+  document.getElementById('summary').classList.remove('show');
+  buildCards();
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+buildCards();
+</script>
+</body>
+</html>
